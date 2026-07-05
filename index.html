@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>ستايل شوب - وجهتك للتسوق الإلكتروني</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #ec4899;
+            --dark: #1e1b4b;
+            --light: #f5f3ff;
+            --gray: #f3f4f6;
+            --text: #374151;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        img { max-width: 100%; height: auto; }
+
+        body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: white;
+            color: var(--text);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 0;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+        }
+
+        .top-bar a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .top-bar a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Navbar */
+        .navbar-ecommerce {
+            background: white;
+            padding: clamp(0.8rem, 2vw, 1rem) 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand-ecommerce {
+            font-weight: 900;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: var(--dark) !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand-ecommerce span {
+            color: var(--primary);
+        }
+
+        .search-bar {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: clamp(10px, 2.5vw, 12px) 45px clamp(10px, 2.5vw, 12px) clamp(16px, 3vw, 20px);
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+            outline: none;
+        }
+
+        .search-bar button {
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background: var(--primary-light);
+        }
+
+        .nav-icon {
+            position: relative;
+            color: var(--dark);
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0 0.8rem;
+        }
+
+        .nav-icon:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon .badge-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Hero Banner */
+        .hero-ecommerce {
+            background: linear-gradient(135deg, var(--dark) 0%, #4c1d95 100%);
+            padding: clamp(40px, 8vw, 80px) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-ecommerce::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -10%;
+            width: min(500px, 80vw); height: min(500px, 80vw);
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-ecommerce::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -10%;
+            width: min(400px, 70vw); height: min(400px, 70vw);
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-ecommerce h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero-ecommerce h1 span {
+            color: var(--primary-light);
+        }
+
+        .hero-ecommerce p {
+            color: rgba(255,255,255,0.8);
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            margin-bottom: 2rem;
+        }
+
+        .btn-shop-now {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: clamp(12px, 3vw, 16px) clamp(24px, 5vw, 40px);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-shop-now:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+            color: white;
+        }
+
+        .hero-product {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-product img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: float-product 4s ease-in-out infinite;
+        }
+
+        @keyframes float-product {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: #ef4444;
+            color: white;
+            padding: clamp(6px, 2vw, 10px) clamp(12px, 3vw, 20px);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+            transform: rotate(-10deg);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Categories */
+        .categories-section {
+            padding: clamp(40px, 6vw, 60px) 0;
+            background: var(--gray);
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);
+        }
+
+        .category-icon {
+            width: clamp(55px, 12vw, 80px); height: clamp(55px, 12vw, 80px);
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            background: var(--primary);
+            color: white;
+            transform: rotateY(360deg);
+        }
+
+        .category-card h5 {
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .category-card p {
+            color: #9ca3af;
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+            margin: 0.5rem 0 0;
+        }
+
+        /* Products */
+        .products-section {
+            padding: clamp(40px, 8vw, 80px) 0;
+        }
+
+        .section-title-ecommerce {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title-ecommerce h2 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title-ecommerce h2 span {
+            color: var(--primary);
+        }
+
+        .section-title-ecommerce p {
+            color: #9ca3af;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+
+        .product-img {
+            position: relative;
+            overflow: hidden;
+            height: clamp(180px, 30vw, 250px);
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: clamp(3px, 1.5vw, 6px) clamp(8px, 2.5vw, 14px);
+            border-radius: 50px;
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            font-weight: 700;
+        }
+
+        .badge-sale { background: #ef4444; color: white; }
+        .badge-new { background: var(--primary); color: white; }
+        .badge-hot { background: var(--secondary); color: white; }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0; right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            transition: bottom 0.4s ease;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 15px;
+        }
+
+        .product-actions button {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-actions button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-info {
+            padding: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .product-info .category {
+            color: var(--primary);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info h4 {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+        }
+
+        .product-rating {
+            color: #fbbf24;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating span {
+            color: #9ca3af;
+            margin-right: 0.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-price .current {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .product-price .old {
+            font-size: 1rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: clamp(10px, 2.5vw, 12px);
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Deals Section */
+        .deals-section {
+            padding: clamp(40px, 8vw, 80px) 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #4c1d95 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deals-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: min(600px, 90vw); height: min(600px, 90vw);
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .deal-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: clamp(1.2rem, 3vw, 2rem);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .deal-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-10px);
+        }
+
+        .deal-card .deal-img {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .deal-card .deal-img img {
+            width: 100%;
+            height: clamp(150px, 25vw, 200px);
+            object-fit: cover;
+        }
+
+        .deal-card h4 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .deal-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+        }
+
+        .deal-card .deal-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+
+        .deal-card .deal-price .current {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-light);
+        }
+
+        .deal-card .deal-price .old {
+            color: rgba(255,255,255,0.4);
+            text-decoration: line-through;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: clamp(6px, 2vw, 10px) clamp(8px, 2vw, 15px);
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .countdown-item .num {
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            font-weight: 900;
+            color: white;
+        }
+
+        .countdown-item .label {
+            font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            padding: clamp(40px, 8vw, 80px) 0;
+            background: var(--gray);
+        }
+
+        .newsletter-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 24px;
+            padding: clamp(2rem, 6vw, 4rem);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -20%;
+            width: min(400px, 70vw); height: min(400px, 70vw);
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-box h2 {
+            color: white;
+            font-weight: 900;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .newsletter-box p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: clamp(12px, 3vw, 16px) clamp(16px, 4vw, 24px);
+            border-radius: 50px;
+            border: none;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .newsletter-form button {
+            padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 32px);
+            border-radius: 50px;
+            border: none;
+            background: var(--dark);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .newsletter-form button:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer-ecommerce {
+            background: var(--dark);
+            padding: 60px 0 30px;
+            color: white;
+        }
+
+        .footer-ecommerce h5 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-ecommerce p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+        }
+
+        .footer-ecommerce ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-ecommerce ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-ecommerce ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-ecommerce ul li a:hover {
+            color: var(--primary-light);
+            padding-right: 5px;
+        }
+
+        .footer-ecommerce .social-links a {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            margin: 0 0.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-ecommerce .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom-ecommerce {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cart Modal */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: min(400px, 85vw); max-width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+            box-shadow: 10px 0 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-header {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h4 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .cart-items {
+            padding: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: clamp(0.8rem, 2vw, 1rem) 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-item img {
+            width: clamp(55px, 12vw, 80px); height: clamp(55px, 12vw, 80px);
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .cart-item-info h5 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0 0 0.3rem;
+        }
+
+        .cart-item-info p {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .cart-item-remove {
+            color: #ef4444;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+            margin-top: 0.5rem;
+        }
+
+        .cart-footer {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border-top: 1px solid #e5e7eb;
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: clamp(12px, 3vw, 14px);
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-checkout:hover {
+            background: var(--primary-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-ecommerce h1 { font-size: 2.2rem; }
+            .search-bar { max-width: 100%; margin: 1rem 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-ecommerce { text-align: center; padding: clamp(40px, 6vw, 60px) 0; }
+            .hero-ecommerce h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); }
+            .newsletter-box { padding: clamp(1.2rem, 3vw, 2rem); }
+            .newsletter-box h2 { font-size: 1.5rem; }
+            .newsletter-form { flex-direction: column; }
+        }
+
+
+        /* ======================== */
+        /* RESPONSIVE MEDIA QUERIES */
+        /* ======================== */
+
+        /* Large tablets and small desktops */
+        @media (max-width: 1199px) {
+            .hero-ecommerce h1 { font-size: clamp(1.5rem, 4.5vw, 2.6rem); }
+        }
+
+        /* Tablets */
+        @media (max-width: 991px) {
+            .navbar-ecommerce { padding: 0.8rem 0; }
+
+            .search-bar {
+                max-width: 100%;
+                margin: 0.8rem 0;
+                order: 3;
+                flex-basis: 100%;
+            }
+
+            .hero-ecommerce { text-align: center; }
+            .hero-ecommerce h1 { font-size: clamp(1.4rem, 5vw, 2.2rem); }
+
+            .hero-product {
+                margin-top: 2.5rem;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .discount-badge {
+                left: 5px;
+                top: 5px;
+            }
+
+            .product-img { height: clamp(160px, 28vw, 220px); }
+
+            .deal-card .deal-img img { height: clamp(140px, 22vw, 180px); }
+        }
+
+        /* Mobile landscape and small tablets */
+        @media (max-width: 767px) {
+            .top-bar { font-size: 0.75rem; padding: 6px 0; }
+            .top-bar .d-flex { flex-wrap: wrap; gap: 5px; justify-content: center !important; }
+
+            .navbar-ecommerce { padding: 0.6rem 0; }
+
+            .navbar-brand-ecommerce { font-size: 1.4rem; }
+
+            .nav-icon { margin: 0 0.4rem; }
+
+            .hero-ecommerce {
+                text-align: center;
+                padding: 50px 0;
+            }
+
+            .hero-ecommerce h1 {
+                font-size: clamp(1.3rem, 6vw, 1.8rem);
+                line-height: 1.4;
+            }
+
+            .hero-ecommerce p {
+                font-size: 0.9rem;
+                padding: 0 10px;
+            }
+
+            .btn-shop-now {
+                padding: 12px 28px;
+                font-size: 0.95rem;
+            }
+
+            .hero-product {
+                margin-top: 2rem;
+                max-width: 280px;
+            }
+
+            .hero-product img { border-radius: 16px; }
+
+            .discount-badge {
+                padding: 6px 14px;
+                font-size: 0.75rem;
+                left: 0;
+                top: 0;
+            }
+
+            .category-card { padding: 1.2rem 0.8rem; }
+            .category-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+            }
+
+            .product-img { height: clamp(150px, 45vw, 200px); }
+
+            .product-actions {
+                bottom: 10px !important;
+                opacity: 1;
+            }
+
+            .product-actions button {
+                width: 36px;
+                height: 36px;
+            }
+
+            .product-info { padding: 1rem; }
+            .product-info h4 { font-size: 0.9rem; }
+
+            .deal-card { padding: 1.2rem; }
+            .deal-card .deal-img img { height: clamp(130px, 35vw, 170px); }
+
+            .countdown { gap: 6px; }
+            .countdown-item {
+                min-width: 50px;
+                padding: 6px 8px;
+            }
+            .countdown-item .num { font-size: 1rem; }
+
+            .newsletter-box { padding: 2rem 1.2rem; border-radius: 20px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                border-radius: 12px;
+            }
+
+            .footer-ecommerce .row > div { margin-bottom: 1.5rem; }
+
+            .cart-sidebar { width: 85vw; }
+        }
+
+        /* Small mobile */
+        @media (max-width: 575px) {
+            .container { padding-left: 12px; padding-right: 12px; }
+
+            .top-bar { display: none; }
+
+            .navbar-ecommerce { padding: 0.5rem 0; }
+
+            .navbar-brand-ecommerce { font-size: 1.25rem; }
+
+            .search-bar input { padding: 10px 40px 10px 16px; font-size: 0.85rem; }
+            .search-bar button { width: 34px; height: 34px; }
+
+            .hero-ecommerce { padding: 40px 0; }
+            .hero-ecommerce h1 { font-size: 1.3rem; }
+            .hero-ecommerce p { font-size: 0.85rem; }
+
+            .hero-product { max-width: 220px; }
+
+            .category-card { border-radius: 16px; padding: 1rem 0.5rem; }
+            .category-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.2rem;
+                margin-bottom: 0.6rem;
+            }
+            .category-card h5 { font-size: 0.8rem; }
+            .category-card p { font-size: 0.7rem; }
+
+            .product-card { border-radius: 16px; }
+            .product-img { height: clamp(140px, 42vw, 170px); }
+
+            .product-badge {
+                padding: 3px 8px;
+                font-size: 0.65rem;
+                top: 8px;
+                right: 8px;
+            }
+
+            .product-actions button {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
+
+            .product-info { padding: 0.8rem; }
+            .product-info .category { font-size: 0.7rem; }
+            .product-info h4 { font-size: 0.8rem; margin-bottom: 0.3rem; }
+            .product-rating { font-size: 0.7rem; }
+            .product-price .current { font-size: 1rem; }
+            .product-price .old { font-size: 0.8rem; }
+            .btn-add-cart {
+                padding: 8px;
+                font-size: 0.8rem;
+                margin-top: 0.6rem;
+            }
+
+            .deal-card { border-radius: 20px; padding: 1rem; }
+            .deal-card h4 { font-size: 0.95rem; }
+            .deal-card p { font-size: 0.8rem; }
+            .deal-card .deal-price .current { font-size: 1.1rem; }
+
+            .countdown-item {
+                min-width: 42px;
+                padding: 5px 6px;
+                border-radius: 8px;
+            }
+            .countdown-item .num { font-size: 0.9rem; }
+            .countdown-item .label { font-size: 0.55rem; }
+
+            .newsletter-box { padding: 1.5rem 1rem; }
+            .newsletter-box h2 { font-size: 1.15rem; }
+
+            .cart-item img { width: 55px; height: 55px; }
+            .cart-item-info h5 { font-size: 0.85rem; }
+            .cart-item-info p { font-size: 0.9rem; }
+        }
+
+        /* Extra small mobile */
+        @media (max-width: 359px) {
+            .navbar-brand-ecommerce { font-size: 1.1rem; }
+
+            .hero-ecommerce h1 { font-size: 1.15rem; }
+            .hero-ecommerce p { font-size: 0.8rem; }
+
+            .btn-shop-now {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+
+            .category-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+
+            .product-img { height: 130px; }
+
+            .countdown-item { min-width: 38px; padding: 4px 5px; }
+            .countdown-item .num { font-size: 0.8rem; }
+        }
+
+        /* Touch devices - always show product actions */
+        @media (hover: none) and (pointer: coarse) {
+            .product-actions {
+                bottom: 10px !important;
+                opacity: 1;
+            }
+        }
+
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .fade-up {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <i class="fas fa-phone me-2"></i> +20 123 456 7890
+                    <span class="mx-3 d-none d-sm-inline">|</span>
+                    <span class="d-none d-sm-inline"><i class="fas fa-envelope me-2"></i> info@styleshop.com</span>
+                </div>
+                <div class="d-none d-md-block">
+                    <a href="#" class="me-3">تتبع الطلب</a>
+                    <a href="#" class="me-3">المفضلة</a>
+                    <a href="#">المساعدة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar-ecommerce">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                <a href="#" class="navbar-brand-ecommerce">ستايل<span>شوب</span></a>
+                <div class="search-bar d-none d-md-block">
+                    <input type="text" placeholder="ابحث عن منتجات، ماركات، فئات...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="d-flex align-items-center">
+                    <a href="#" class="nav-icon d-none d-md-block"><i class="far fa-heart"></i></a>
+                    <a href="#" class="nav-icon d-none d-md-block"><i class="far fa-user"></i></a>
+                    <a href="#" class="nav-icon" id="cartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge-count" id="cartCount">2</span>
+                    </a>
+                </div>
+                <div class="search-bar d-md-none mt-2 w-100">
+                    <input type="text" placeholder="ابحث عن منتجات...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h4>عربة التسوق (2)</h4>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="">
+                <div class="cart-item-info">
+                    <h5>ساعة ذكية فاخرة</h5>
+                    <p>450 ج.م</p>
+                    <span class="cart-item-remove"><i class="fas fa-trash-alt"></i> إزالة</span>
+                </div>
+            </div>
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop" alt="">
+                <div class="cart-item-info">
+                    <h5>سماعات لاسلكية</h5>
+                    <p>320 ج.م</p>
+                    <span class="cart-item-remove"><i class="fas fa-trash-alt"></i> إزالة</span>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span>770 ج.م</span>
+            </div>
+            <button class="btn-checkout">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero-ecommerce">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>تسوق بذكاء <br class="d-none d-sm-inline">ووفّر <span>حتى 50%</span></h1>
+                    <p>اكتشف أحدث المنتجات بأفضل الأسعار. توصيل سريع وضمان استرجاع خلال 30 يوماً.</p>
+                    <a href="#products" class="btn-shop-now">
+                        <i class="fas fa-shopping-bag"></i>
+                        تسوق الآن
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-product">
+                        <div class="discount-badge">خصم 50%</div>
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=400&fit=crop" alt="Product">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="row g-3 g-md-4">
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h5>إلكترونيات</h5>
+                        <p class="d-none d-sm-block">120+ منتج</p>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+                        <h5>أزياء</h5>
+                        <p class="d-none d-sm-block">350+ منتج</p>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-home"></i></div>
+                        <h5>منزل</h5>
+                        <p class="d-none d-sm-block">200+ منتج</p>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-pump-soap"></i></div>
+                        <h5>جمال</h5>
+                        <p class="d-none d-sm-block">180+ منتج</p>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-running"></i></div>
+                        <h5>رياضة</h5>
+                        <p class="d-none d-sm-block">90+ منتج</p>
+                    </div>
+                </div>
+                <div class="col-4 col-md-4 col-lg-2 fade-up">
+                    <div class="category-card">
+                        <div class="category-icon"><i class="fas fa-book"></i></div>
+                        <h5>كتب</h5>
+                        <p class="d-none d-sm-block">500+ منتج</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-title-ecommerce fade-up">
+                <h2>منتجات <span>مميزة</span></h2>
+                <p>أفضل المنتجات بأفضل الأسعار</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-sale">-30%</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">إلكترونيات</div>
+                            <h4>ساعة ذكية فاخرة</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>(124)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">450 ج.م</span>
+                                <span class="old">650 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-new">جديد</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">إلكترونيات</div>
+                            <h4>سماعات لاسلكية</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>(89)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">320 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-hot">الأكثر مبيعاً</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">أزياء</div>
+                            <h4>حذاء رياضي أحمر</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>(256)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">580 ج.م</span>
+                                <span class="old">750 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&h=400&fit=crop" alt="">
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">إلكترونيات</div>
+                            <h4>كاميرا فورية</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>(67)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">890 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-sale">-20%</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">جمال</div>
+                            <h4>مجموعة عناية بالبشرة</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>(145)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">280 ج.م</span>
+                                <span class="old">350 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-new">جديد</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">إكسسوارات</div>
+                            <h4>نظارة شمسية عصرية</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>(92)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">195 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=400&h=400&fit=crop" alt="">
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">منزل</div>
+                            <h4>فازة زجاجية أنيقة</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>(34)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">120 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop" alt="">
+                            <span class="product-badge badge-hot">الأكثر مبيعاً</span>
+                            <div class="product-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button><i class="fas fa-eye"></i></button>
+                                <button><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="category">أزياء</div>
+                            <h4>جاكيت جلد فاخر</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                <span>(178)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current">1,200 ج.م</span>
+                                <span class="old">1,500 ج.م</span>
+                            </div>
+                            <button class="btn-add-cart">أضف للعربة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals -->
+    <section class="deals-section">
+        <div class="container">
+            <div class="section-title-ecommerce fade-up" style="color: white;">
+                <h2 style="color: white;">عروض <span style="color: var(--primary-light);">محدودة</span></h2>
+                <p style="color: rgba(255,255,255,0.7);">أسعار لا تُعوّض - احجز قبل نفاد الكمية!</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="deal-card">
+                        <div class="deal-img">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="">
+                        </div>
+                        <h4>سماعات بريميوم</h4>
+                        <p>صوت نقي مع إلغاء الضوضاء النشط</p>
+                        <div class="deal-price">
+                            <span class="current">199 ج.م</span>
+                            <span class="old">450 ج.م</span>
+                        </div>
+                        <div class="countdown">
+                            <div class="countdown-item"><div class="num">02</div><div class="label">يوم</div></div>
+                            <div class="countdown-item"><div class="num">14</div><div class="label">ساعة</div></div>
+                            <div class="countdown-item"><div class="num">35</div><div class="label">دقيقة</div></div>
+                            <div class="countdown-item"><div class="num">48</div><div class="label">ثانية</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="deal-card">
+                        <div class="deal-img">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="">
+                        </div>
+                        <h4>ساعة ذكية برو</h4>
+                        <p>تتبع اللياقة مع شاشة AMOLED</p>
+                        <div class="deal-price">
+                            <span class="current">299 ج.م</span>
+                            <span class="old">650 ج.م</span>
+                        </div>
+                        <div class="countdown">
+                            <div class="countdown-item"><div class="num">01</div><div class="label">يوم</div></div>
+                            <div class="countdown-item"><div class="num">08</div><div class="label">ساعة</div></div>
+                            <div class="countdown-item"><div class="num">22</div><div class="label">دقيقة</div></div>
+                            <div class="countdown-item"><div class="num">15</div><div class="label">ثانية</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="deal-card">
+                        <div class="deal-img">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="">
+                        </div>
+                        <h4>حذاء رياضي برو</h4>
+                        <p>راحة فائقة مع تقنية Air Cushion</p>
+                        <div class="deal-price">
+                            <span class="current">349 ج.م</span>
+                            <span class="old">750 ج.م</span>
+                        </div>
+                        <div class="countdown">
+                            <div class="countdown-item"><div class="num">03</div><div class="label">يوم</div></div>
+                            <div class="countdown-item"><div class="num">18</div><div class="label">ساعة</div></div>
+                            <div class="countdown-item"><div class="num">45</div><div class="label">دقيقة</div></div>
+                            <div class="countdown-item"><div class="num">30</div><div class="label">ثانية</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-box fade-up">
+                <h2>اشترك في نشرتنا البريدية</h2>
+                <p>احصل على أحدث العروض والخصومات مباشرة إلى بريدك</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('تم الاشتراك بنجاح!');">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit">اشترك الآن</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-ecommerce">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                    <h5 style="font-size: clamp(1.3rem, 4vw, 1.8rem);">ستايل<span style="color: var(--primary-light);">شوب</span></h5>
+                    <p>وجهتك المثالية للتسوق الإلكتروني. نقدم منتجات عالية الجودة بأسعار تنافسية مع توصيل سريع وضمان استرجاع.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-6 col-lg-2 mb-4">
+                    <h5>التسوق</h5>
+                    <ul>
+                        <li><a href="#">إلكترونيات</a></li>
+                        <li><a href="#">أزياء</a></li>
+                        <li><a href="#">منزل</a></li>
+                        <li><a href="#">جمال</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-lg-2 mb-4">
+                    <h5>الدعم</h5>
+                    <ul>
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">تتبع الطلب</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                        <li><a href="#">الشحن</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-lg-2 mb-4">
+                    <h5>الشركة</h5>
+                    <ul>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">الوظائف</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-lg-2 mb-4">
+                    <h5>التواصل</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone me-2"></i>+20 123 456 7890</a></li>
+                        <li><a href="#"><i class="fas fa-envelope me-2"></i>info@styleshop.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt me-2"></i>القاهرة، مصر</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom-ecommerce">
+                <p>جميع الحقوق محفوظة &copy; 2026 ستايل شوب. تصميم بـ <i class="fas fa-heart" style="color: #ef4444;"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cart Toggle
+        const cartBtn = document.getElementById('cartBtn');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartClose = document.getElementById('cartClose');
+
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Add to Cart
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const cartCount = document.getElementById('cartCount');
+                let count = parseInt(cartCount.textContent);
+                cartCount.textContent = count + 1;
+                this.textContent = '✓ تمت الإضافة';
+                this.style.background = '#22c55e';
+                this.style.borderColor = '#22c55e';
+                this.style.color = 'white';
+                setTimeout(() => {
+                    this.textContent = 'أضف للعربة';
+                    this.style.background = '';
+                    this.style.borderColor = '';
+                    this.style.color = '';
+                }, 2000);
+            });
+        });
+
+        // Fade Up Animation
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => fadeObserver.observe(el));
+    </script>
+</body>
+</html>
